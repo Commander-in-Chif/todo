@@ -1,57 +1,59 @@
 import React from 'react';
 
 class TodoListItem extends React.Component {
-
-    //state - это состояние
-    state = {
-        done: false,
-        check: false,
-        delete: false
-    }
-
-    onLabelClick = () => {
-        console.log(`Нажато на ${this.props.label}`);
-        this.setState(({done}) => {
-            return {
-                done: !done
-            }   
-        });
-    }
-
-    onCheckClick = () => {
-        this.setState(({check}) => {
-            return {
-                check: !check
-            }
-        });
-    }
     render() {
+          const {label, 
+            onDeleted, 
+            onToggleDone, 
+            onToggleImportant,
+            done,
+            important
+         } = this.props;
+
         let myClass = '';
-        if(this.state.done) {
+        if(done) {
             myClass += ' done';
         }
 
-        if(this.state.check) {
+        if(important) {
             myClass = myClass + ' check';
         }
-
-        const {label} = this.props;
-
-        // const itemStyle = {
-        //     color: important ? 'red' : 'black'
-        // }
-
+      
         return(
-            <div>
-                <span className={myClass} onClick={this.onLabelClick}>
-                    {label}
-                </span>
-                <button onClick={this.onCheckClick} type="button" className="btn btn-outline-success buttons">
-                    <i className="fa-solid fa-check"></i>
-                </button>
-                <button onClick={this.props.onDeleted} type="button" className="btn btn-outline-danger buttons">
-                    <i className="fa-solid fa-trash-can"></i>
-                </button>
+            <div className='row'>
+                <div className='col-6'>   
+                    <span className={myClass} onClick={onToggleDone}>
+                        <p className="label-text">{label}</p>
+                    </span>
+                </div>
+                
+                <div className='col-6 buttons'>   
+                {done ? (
+                    <button 
+                    onClick={onToggleDone} type="button" 
+                    className="btn btn-outline-warning buttons">
+                        <i className="fa-solid fa-arrow-left"></i>
+                    </button>
+                ) : (
+                    <button 
+                    onClick={onToggleDone} type="button" 
+                    className="btn btn-outline-success buttons">
+                        <i className="fa-solid fa-check"></i>
+                    </button>
+                )}
+
+                 <button 
+                    onClick={onToggleImportant} type="button" 
+                    className="btn btn-outline-danger buttons">
+                        <i className="fa-solid fa-exclamation"></i>
+                    </button>
+
+                    <button 
+                    onClick={onDeleted} type="button" 
+                    className="btn btn-outline-danger buttons">
+                        <i className="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
             </div>
         )
     }
